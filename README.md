@@ -7,6 +7,7 @@ A test, not the game. Shape a melody for three minutes, then decide whether to d
 
 ## How it works
 
+- A line of instructions shows until the first note. A faint line along the bottom edge shows how far through the three minutes you are.
 - Tap or drag on the black screen. Left to right is time, up and down is pitch. Tap a note again to remove it.
 - Every note snaps to C major pentatonic, so nothing clashes. Echo, chords, bass, harmony and sparkle join over time.
 - The three minutes start at the first touch and pause while the page is in the background.
