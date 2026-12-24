@@ -1,0 +1,6 @@
+{
+  "name": "half-a-song",
+  "private": true,
+  "scripts": { "test": "node test/e2e.js" },
+  "devDependencies": { "playwright": "1.63.0" }
+}
