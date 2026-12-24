@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>results</title>
+<link rel="icon" href="data:,">
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; background: #000; color: #e8e6f0; margin: 0; padding: 20px; }
+  table { border-collapse: collapse; width: 100%; max-width: 480px; margin: 16px 0; }
+  th, td { border-bottom: 1px solid #333; padding: 8px 6px; text-align: left; }
+  button { font: inherit; min-height: 44px; padding: 8px 14px; margin: 0 8px 8px 0; background: #111; color: inherit; border: 1px solid #555; border-radius: 8px; }
+  p { margin: 8px 0; }
+  .note { color: #8d88a0; font-size: .85rem; max-width: 480px; }
+</style>
+</head>
+<body>
+<h1>Results on this device</h1>
+<div id="summary"></div>
+<table>
+  <thead><tr><th>#</th><th>seconds to press</th><th>chose</th><th>replayed first</th></tr></thead>
+  <tbody id="rows"></tbody>
+</table>
+<button id="copy" type="button">Copy as text</button>
+<button id="forget" type="button">Forget kept melody</button>
+<button id="clear" type="button">Erase all results</button>
+<p class="note">Only sessions played in this browser on this device appear here. "no choice" means the buttons appeared and the page was closed or reloaded without pressing one.</p>
+<script src="results.js"></script>
+</body>
+</html>
