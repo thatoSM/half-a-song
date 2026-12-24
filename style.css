@@ -1,0 +1,28 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body {
+  height: 100%; overflow: hidden; background: #000; color: #e8e6f0;
+  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  overscroll-behavior: none;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+[hidden] { display: none !important; }
+#stage { position: fixed; inset: 0; width: 100%; height: 100%; touch-action: none; }
+#hint {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: min(20em, 100% - 48px); text-align: center; pointer-events: none;
+  font-size: 1.2rem; transition: opacity 1s;
+}
+button {
+  font: inherit; color: inherit; background: none; border: 0; cursor: pointer;
+  touch-action: manipulation; min-height: 44px; padding: 8px 16px;
+}
+#kept { position: fixed; left: 50%; bottom: calc(12px + env(safe-area-inset-bottom)); transform: translateX(-50%); color: #555162; white-space: nowrap; }
+#end, #after {
+  position: fixed; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 24px; padding: 24px; text-align: center;
+}
+#replay, #hear { color: #8d88a0; }
+#delete { border: 1px solid #e8e6f0; border-radius: 999px; padding: 18px 28px; font-size: 1.1rem; max-width: 100%; }
+#keep { color: #8d88a0; font-size: .85rem; text-decoration: underline; text-underline-offset: 4px; }
+#word { letter-spacing: .2em; color: #8d88a0; }

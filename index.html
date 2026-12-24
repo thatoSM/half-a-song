@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<title>half a song</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="stage" aria-label="Tap or drag to shape a melody"></canvas>
+<p id="hint">tap to place notes — higher is higher pitch. Your song plays for 3 minutes.</p>
+<button id="kept" type="button" hidden>&#9834; your kept melody</button>
+
+<section id="end" hidden>
+  <button id="replay" type="button">&#9654; hear it again</button>
+  <button id="delete" type="button">Delete your melody forever</button>
+  <button id="keep" type="button">keep it</button>
+</section>
+
+<section id="after" hidden>
+  <p id="word" role="status"></p>
+  <button id="hear" type="button" hidden>&#9654; hear it</button>
+</section>
+
+<script src="app.js"></script>
+</body>
+</html>
