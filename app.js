@@ -304,6 +304,12 @@ function draw() {
     }
   }
 
+  if (phase === 'playing' || phase === 'fading') {
+    // A very faint line along the bottom edge, so players can tell it ends.
+    g.fillStyle = 'rgba(232,230,240,0.22)';
+    g.fillRect(0, H - 2, W * Math.min(played / DURATION_MS, 1), 2);
+  }
+
   ripples = ripples.filter((r) => now - r.born < 700);
   for (const r of ripples) {
     const t = (now - r.born) / 700;

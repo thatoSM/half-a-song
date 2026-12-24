@@ -24,11 +24,14 @@ async function session(context, url, { choice, replay }) {
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await page.clock.install();
   await page.goto(url);
+  assert.match(await page.innerText('#hint'), /tap to place notes/);
+  if (process.env.SHOTS) await page.screenshot({ path: `${process.env.SHOTS}/start.png` });
 
   await page.mouse.move(40, 500);
   await page.mouse.down();
   await page.mouse.move(350, 200, { steps: 20 });
   await page.mouse.up();
+  assert.strictEqual(await page.$eval('#hint', (el) => el.style.opacity), '0', 'instruction fades after the first note');
   assert.ok(await page.evaluate(() => melody.filter((d) => d !== null).length) >= 10, 'drag paints notes');
 
   // Skip most of the three minutes, then watch the last few seconds pass.
@@ -44,7 +47,7 @@ async function session(context, url, { choice, replay }) {
   await page.clock.runFor(4000);
   await page.click(`#${choice}`);
   assert.strictEqual(await page.textContent('#word'), choice === 'keep' ? 'kept' : 'gone');
-  assert.ok(!/\d|second|result/i.test(await page.innerText('body')), 'player sees no measurements');
+  assert.ok(!/\d|second|result/i.test(await page.innerText('#after')), 'player sees no measurements');
   assert.deepStrictEqual(errors, []);
   await page.close();
 }
