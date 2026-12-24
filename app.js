@@ -247,6 +247,8 @@ canvas.addEventListener('pointermove', (e) => {
 });
 
 function endDrag(e) {
+  // Touch screens only allow sound to start once the finger lifts, not when it lands.
+  if (ctx && e.type === 'pointerup') ctx.resume();
   if (!drag || e.pointerId !== drag.id) return;
   if (drag.erase && e.type === 'pointerup' && phase === 'playing') melody[drag.step] = null;
   drag = null;
